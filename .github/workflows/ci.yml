@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit test suite
+        run: python -m unittest discover -s tests -t . -v
+      - name: Smoke-check CLI demo pipeline
+        run: |
+          python -m evalprobe init-demo --out /tmp/evalprobe-smoke
+          python -m evalprobe eval /tmp/evalprobe-smoke/rag_candidate.jsonl --threshold "rouge_l_f1>=0.80" --format markdown
+          python -m evalprobe arena /tmp/evalprobe-smoke/arena_votes.jsonl

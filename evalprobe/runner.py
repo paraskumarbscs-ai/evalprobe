@@ -521,6 +521,20 @@ def write_demo_datasets(out_dir: str | Path) -> dict[str, Path]:
             "retrieved_contexts": ["Write-ahead logging appends records before page writes."],
             "gold_contexts": ["Write-ahead logging appends records before page writes."],
         },
+        {
+            "id": "rag-5",
+            "prediction": "Consistent hashing avoids full cache misses.",
+            "reference": "Consistent hashing maps both servers and keys onto a hash ring to minimize key movement on node churn.",
+            "retrieved_contexts": ["Consistent hashing places servers on a ring."],
+            "gold_contexts": ["Consistent hashing maps servers and keys onto a hash ring to minimize remapping."],
+        },
+        {
+            "id": "rag-6",
+            "prediction": "Bloom filters answer set membership quickly.",
+            "reference": "A Bloom filter tests set membership in constant time with zero false negatives and bounded false positives.",
+            "retrieved_contexts": ["Bloom filters may have false positives."],
+            "gold_contexts": ["A Bloom filter provides constant-time membership queries with zero false negatives."],
+        },
     ]
 
     rag_cand = [
@@ -566,6 +580,20 @@ def write_demo_datasets(out_dir: str | Path) -> dict[str, Path]:
             "retrieved_contexts": ["Write-ahead logging appends records before page writes."],
             "gold_contexts": ["Write-ahead logging appends records before page writes."],
         },
+        {
+            "id": "rag-5",
+            "prediction": "Consistent hashing maps servers and keys onto a hash ring to minimize key movement during node churn.",
+            "reference": "Consistent hashing maps both servers and keys onto a hash ring to minimize key movement on node churn.",
+            "retrieved_contexts": ["Consistent hashing maps servers and keys onto a hash ring to minimize remapping."],
+            "gold_contexts": ["Consistent hashing maps servers and keys onto a hash ring to minimize remapping."],
+        },
+        {
+            "id": "rag-6",
+            "prediction": "A Bloom filter tests set membership in constant time with zero false negatives and bounded false positives.",
+            "reference": "A Bloom filter tests set membership in constant time with zero false negatives and bounded false positives.",
+            "retrieved_contexts": ["A Bloom filter provides constant-time membership queries with zero false negatives."],
+            "gold_contexts": ["A Bloom filter provides constant-time membership queries with zero false negatives."],
+        },
     ]
 
     retrieval = [
@@ -578,10 +606,12 @@ def write_demo_datasets(out_dir: str | Path) -> dict[str, Path]:
     arena = [
         {"item_a": "model-alpha", "item_b": "model-beta", "winner": "a", "judge_id": "j1"},
         {"item_a": "model-alpha", "item_b": "model-beta", "winner": "a", "judge_id": "j2"},
+        {"item_a": "model-alpha", "item_b": "model-beta", "winner": "tie", "judge_id": "j3"},
         {"item_a": "model-alpha", "item_b": "model-gamma", "winner": "a", "judge_id": "j1"},
         {"item_a": "model-beta", "item_b": "model-gamma", "winner": "a", "judge_id": "j1"},
         {"item_a": "model-beta", "item_b": "model-gamma", "winner": "tie", "judge_id": "j2"},
         {"item_a": "model-gamma", "item_b": "model-alpha", "winner": "b", "judge_id": "j2"},
+        {"item_a": "model-gamma", "item_b": "model-beta", "winner": "a", "judge_id": "j3"},
     ]
 
     calibration = [

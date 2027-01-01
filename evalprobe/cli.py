@@ -74,7 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_arena = sub.add_parser("arena", help="Fit Bradley-Terry Elo ratings from pairwise judge votes.")
     p_arena.add_argument("votes", help="Path to pairwise votes JSONL file")
-    p_arena.add_argument("--prior", type=float, default=1e-3, help="Symmetric Laplace prior pseudo-ties")
+    p_arena.add_argument("--prior", type=float, default=0.01, help="Symmetric Laplace prior pseudo-ties")
     p_arena.add_argument("--format", default="table", choices=["table", "markdown", "json"])
 
     p_cal = sub.add_parser("calibrate", help="Compute ECE, MCE, Brier score, and reliability bins.")

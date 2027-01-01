@@ -237,9 +237,9 @@ def expected_calibration_error(
 def bradley_terry(
     votes: Sequence[PairwiseVote],
     *,
-    max_iter: int = 500,
-    tol: float = 1e-9,
-    prior: float = 1e-3,
+    max_iter: int = 2000,
+    tol: float = 1e-8,
+    prior: float = 0.01,
 ) -> dict[str, Any]:
     """Fit Bradley-Terry strengths and Elo ratings using Hunter's MM fixed-point iteration."""
     if not votes:
@@ -313,9 +313,11 @@ def bradley_terry(
         # Normalize geometric mean to 1.0 for identifiability.
         geo_mean = math.exp(sum(math.log(max(s, 1e-18)) for s in updated) / m_count)
         updated = [s / geo_mean for s in updated]
-        max_diff = max(abs(a - b) for a, b in zip(updated, strengths))
+        max_rel_diff = max(
+            abs(a - b) / max(abs(b), 1e-12) for a, b in zip(updated, strengths)
+        )
         strengths = updated
-        if max_diff < tol:
+        if max_rel_diff < tol:
             converged = True
             break
 
