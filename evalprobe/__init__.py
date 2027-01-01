@@ -17,6 +17,14 @@ from evalprobe.models import (
     RetrievalCase,
     ThresholdRule,
 )
+from evalprobe.report import (
+    format_agreement,
+    format_arena,
+    format_calibration,
+    format_comparison,
+    format_eval_summary,
+    format_history,
+)
 from evalprobe.retrieval import (
     average_precision_at_k,
     context_precision_recall,
@@ -28,6 +36,15 @@ from evalprobe.retrieval import (
     precision_at_k,
     recall_at_k,
     reciprocal_rank,
+)
+from evalprobe.runner import (
+    compare_datasets,
+    evaluate_agreement_dataset,
+    evaluate_generation_batch,
+    evaluate_suite,
+    evaluate_thresholds,
+    parse_threshold,
+    write_demo_datasets,
 )
 from evalprobe.statistics import (
     bootstrap_ci,
@@ -42,6 +59,7 @@ from evalprobe.statistics import (
     paired_permutation_test,
     spearman_rho,
 )
+from evalprobe.store import EvalStore
 from evalprobe.text_metrics import (
     bleu_score,
     chrf_score,
@@ -67,6 +85,7 @@ __all__ = [
     "ConfidenceInterval",
     "DatasetFormatError",
     "EvalProbeError",
+    "EvalStore",
     "EvalSummary",
     "GenerationCase",
     "MetricInputError",
@@ -82,17 +101,28 @@ __all__ = [
     "brier_score",
     "chrf_score",
     "cohens_kappa",
+    "compare_datasets",
     "compare_paired_metrics",
     "context_precision_recall",
     "corpus_bleu",
     "dcg_at_k",
     "distinct_n",
     "edit_similarity",
+    "evaluate_agreement_dataset",
+    "evaluate_generation_batch",
     "evaluate_retrieval_batch",
     "evaluate_retrieval_case",
+    "evaluate_suite",
+    "evaluate_thresholds",
     "exact_match",
     "expected_calibration_error",
     "fleiss_kappa",
+    "format_agreement",
+    "format_arena",
+    "format_calibration",
+    "format_comparison",
+    "format_eval_summary",
+    "format_history",
     "hit_rate_at_k",
     "kendall_tau_b",
     "levenshtein_distance",
@@ -100,6 +130,7 @@ __all__ = [
     "ndcg_at_k",
     "normalize_answer",
     "paired_permutation_test",
+    "parse_threshold",
     "precision_at_k",
     "recall_at_k",
     "reciprocal_rank",
@@ -109,4 +140,5 @@ __all__ = [
     "spearman_rho",
     "tfidf_cosine_batch",
     "token_f1",
+    "write_demo_datasets",
 ]
