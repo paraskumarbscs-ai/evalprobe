@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalprobe"
+version = "0.1.0"
+description = "Zero-dependency AI, RAG, and LLM evaluation harness with IR metrics, NLP scorers, Bradley-Terry arena ranking, and statistical regression gates."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Paras Kumar" }
+]
+keywords = ["ai-evaluation", "rag", "llm-eval", "ndcg", "bleu", "rouge", "bradley-terry", "statistics"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+evalprobe = "evalprobe.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["evalprobe*"]
